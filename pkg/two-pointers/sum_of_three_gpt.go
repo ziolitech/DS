@@ -8,7 +8,7 @@ func HasTripletWithTargetSum(arr []int, target int) bool {
 	// Step 1: Sort the array
 	sort.Ints(arr)
 
-	// Step 2: Iterate through the array
+	// Step 2: Iterate through the array - trying all the combinations.
 	for i := 0; i < len(arr)-2; i++ {
 		// Initialize two pointers
 		left := i + 1
