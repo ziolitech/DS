@@ -1,0 +1,9 @@
+Pending:
+1. Find number of good segments where |max - min| <= k
+   - similar problem based on the sorted set.
+
+InP:
+2. Find largest valid substr. where every pair of char has difference <= k
+
+3. MS OA
+4. Goo OA.

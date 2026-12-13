@@ -14,18 +14,18 @@ func TestFindLongestSubarrWithAbsDiffLessThanK(t *testing.T) {
 		k     int
 		want  int
 	}{
-		// {
-		// 	"simple test - 1 : longest subarr with abs diff less than k",
-		// 	[]int{1, 2, 3, 4, 5},
-		// 	3,
-		// 	4,
-		// },
-		// {
-		// 	"simple test - 2 : longest subarr with abs diff less than k",
-		// 	[]int{8, 2, 4, 7},
-		// 	4,
-		// 	2,
-		// },
+		{
+			"simple test - 1 : longest subarr with abs diff less than k",
+			[]int{1, 2, 3, 4, 5},
+			3,
+			4,
+		},
+		{
+			"simple test - 2 : longest subarr with abs diff less than k",
+			[]int{8, 2, 4, 7},
+			4,
+			2,
+		},
 		{
 			"simple test - 3 : longest subarr with abs diff less than k",
 			[]int{4, 2, 2, 2, 4, 4, 2, 2},

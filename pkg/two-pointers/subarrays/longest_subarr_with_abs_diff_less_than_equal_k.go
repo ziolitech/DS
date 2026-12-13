@@ -1,9 +1,6 @@
 package subarrays
 
 import (
-	"fmt"
-	"math"
-
 	"github.com/craftizmv/DS/pkg/sets"
 )
 
@@ -18,12 +15,8 @@ constraint:
 func FindLongestSubarrWithAbsDiffLessThanK(input []int, k int) int {
 	size := len(input)
 
-	if size == 0 {
+	if size == 0 || k < 0 {
 		return 0
-	}
-
-	if k < 0 {
-		return size * (size + 1) / 2
 	}
 
 	maxi := 0
@@ -33,32 +26,21 @@ func FindLongestSubarrWithAbsDiffLessThanK(input []int, k int) int {
 
 	sSet := sets.NewSortedSet[int]()
 
-	// for i := range input {
-	// 	sSet.Add(input[i])
-	// }
-
 	// 2 ptr approach
 	i := 0
 	for j := 0; j < len(input); j++ {
 		sSet.Add(input[j])
-		diff := int(math.Abs(float64(sSet.Bottom()) - float64(sSet.Top())))
-		fmt.Println("Diff is : ", diff)
 
 		// i won't be able to surpass j as below condition would make diff 0
 		// for i == j
-		for diff > k && i <= j {
+		for sSet.Bottom()-sSet.Top() > k && i <= j {
 			// we remove the ith element and that can result in increase min, decrease max.
 			sSet.Remove(input[i])
 			// increament ith position.
 			i++
-			// get the updated bottom and top values.
-			// update the difference.
-			diff = int(math.Abs(float64(sSet.Bottom()) - float64(sSet.Top())))
-			fmt.Println("Updated set length is  : ", sSet.Len())
 		}
 
-		maxi = max(maxi, sSet.Len())
-		fmt.Println("Max is : ", maxi)
+		maxi = max(maxi, sSet.TotalLen())
 	}
 
 	return maxi
