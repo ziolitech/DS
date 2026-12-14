@@ -1,6 +1,9 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"unicode/utf8"
+)
 
 func testRuneAndString() {
 	s := "Hello, 世界"
@@ -29,5 +32,68 @@ func testRuneAndString() {
 }
 
 func main() {
-	testRuneAndString()
+	// testRuneAndString()
+	// doSomeFun()
+	basicTest()
+}
+
+func doSomeFun() {
+	s := "G☺"
+
+	fmt.Println("len(s):", len(s))
+	fmt.Println("utf8.RuneCountInString(s):", utf8.RuneCountInString(s))
+
+	fmt.Println("s[0]:", s[0])
+	fmt.Println("s[1]:", s[1])
+
+	fmt.Println("[]rune(s)[0]:", []rune(s)[0])
+	fmt.Println("[]rune(s)[1]:", []rune(s)[1])
+
+	fmt.Println("Iterating over s:")
+	for i, x := range s {
+		fmt.Println(i, x)
+	}
+}
+
+func basicTest() {
+	// Character to ASCII code
+	ch := 'A'
+	fmt.Printf("Char: %c -> ASCII: %d\n", ch, ch) // 65
+
+	// ASCII code to Character
+	code := 97
+	fmt.Printf("ASCII: %d -> Char: %c\n", code, byte(code)) // 'a'
+
+	// String to ASCII byte slice
+	word := "Go!😄"
+	bytes := []byte(word)
+	fmt.Println("Byte slice:", bytes) // [71 111 33]
+	for i := range bytes {
+		fmt.Printf(" Byte Char is %c : \n", bytes[i])
+	}
+
+	runes := []rune(word)
+	fmt.Println("Rune slice:", runes)
+	for i := range runes {
+		fmt.Printf(" Rune Char is %c : \n", runes[i])
+	}
+	/*
+		 Here is the output : Byte gives wrong char decipher.
+				go run string_vs_rune.go
+			Char: A -> ASCII: 65
+			ASCII: 97 -> Char: a
+			Byte slice: [71 111 33 240 159 152 132]
+			 Byte Char is G :
+			 Byte Char is o :
+			 Byte Char is ! :
+			 Byte Char is ð :
+			 Byte Char is  :
+			 Byte Char is  :
+			 Byte Char is  :
+			Rune slice: [71 111 33 128516]
+			 Rune Char is G :
+			 Rune Char is o :
+			 Rune Char is ! :
+			 Rune Char is 😄 :
+	*/
 }
