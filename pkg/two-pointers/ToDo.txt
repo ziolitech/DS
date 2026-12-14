@@ -2,8 +2,10 @@ Pending:
 1. Find number of good segments where |max - min| <= k
    - similar problem based on the sorted set.
 
-InP:
-2. Find largest valid substr. where every pair of char has difference <= k
 
-3. MS OA
-4. Goo OA.
+InP:
+2. Find all the pairs whose absolute diff is less than equal to K.  ✅
+3. Find largest valid substr. where every pair of char has difference <= k
+
+4. MS OA
+5. Goo OA.
