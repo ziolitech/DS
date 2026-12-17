@@ -1,0 +1,8 @@
+👨‍💻 InP:
+1. Code search in rotated sorted array single pass.
+2. Search in rotated sorted array with distinct elements.
+ - Do RND on duplicate and distinct element.
+
+
+Pending: ⛔️
+

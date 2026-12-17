@@ -81,3 +81,36 @@ func findBoundOfElement(input []int, target int, isFirst bool) int {
 	}
 	return bound
 }
+
+// Given a sorted array - return index of the number which is
+// just greater than x. Returns the position of the intended num.
+// TODO: Dry Run
+func findNearestUpperBound(nums []int, x int) int {
+	if len(nums) == 0 {
+		return -1
+	}
+	// creating 2 pointers to check vals on the left and right.
+	left, right := 0, len(nums)-1
+
+	// Approach :
+	// if mid is > x and then check mid-1 .. if that is greater than x
+	// then make the right to mid-1
+	// else if mid-1 <= x, then next to x will be mid.
+	// else if mid < x.. then left becomes mid + 1.
+
+	for left <= right {
+		mid := left + (right-left)/2
+		if nums[mid] > x {
+			if mid >= 1 && nums[mid-1] > x {
+				right = mid - 1
+			} else {
+				// means mid-1 <= x, then next to x will be mid.
+				return mid
+			}
+		} else {
+			left = mid + 1
+		}
+	}
+
+	return -1
+}

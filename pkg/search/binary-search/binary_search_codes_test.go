@@ -100,3 +100,41 @@ func Test_firstAndLastPosElement(t *testing.T) {
 		})
 	}
 }
+
+func Test_findNearestUpperBound(t *testing.T) {
+	tests := []struct {
+		name string // description of this test case
+		// Named input parameters for target function.
+		nums []int
+		x    int
+		want int
+	}{
+		{
+			"Test - FindNearestUpperBound - 1",
+			[]int{5},
+			3,
+			0,
+		},
+		{
+			"Test - FindNearestUpperBound - 1",
+			[]int{2, 5, 8},
+			1,
+			0,
+		},
+		{
+			"Test - FindNearestUpperBound - 1",
+			[]int{2, 5, 8},
+			5,
+			2,
+		},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			got := findNearestUpperBound(tt.nums, tt.x)
+			// TODO: update the condition below to compare got with tt.want.
+			if tt.want != got {
+				t.Errorf("findNearestUpperBound() = %v, want %v", got, tt.want)
+			}
+		})
+	}
+}
