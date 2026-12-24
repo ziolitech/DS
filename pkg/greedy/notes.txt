@@ -1,0 +1,31 @@
+Problems :
+ - Assign Cookies
+ - Gas Station
+ - Find max number of partions/windows
+
+KK :
+ - max amount of damage dealt to Bob ✅
+
+InP: 
+ - Sum of products from 2 array is max`/min.
+ - https://codeforces.com/contest/1151/problem/D - Dissatisfaction is based on the where the item is situated.
+    - We need to find the position where we can place.
+    - we need to analyse the formula to take out the constant and variable part.
+  
+- Maximize the delivery cost.
+
+
+ Discuss :
+  - Exchange Argument Lemma.
+    - It has a attack argument.
+    - 
+    
+  - Proof by contradiction.
+  - Similar Prob and concepts.
+
+
+Points:
+ - Greedy Algo is used with 2 ptr and DP problems also.
+ - Current step you are making is good for current and future as well.
+ - Local optimal solution ..gives global optimal solution. If you are not able to prove it then
+ it is not good for you.
